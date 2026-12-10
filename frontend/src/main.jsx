@@ -1,3 +1,4 @@
+import Counter from './Counter.jsx';
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
@@ -249,4 +250,5 @@ function App() {
   return user ? <Dashboard user={user} onLogout={() => setUser(null)} /> : <Login onLogin={setUser} initialError={error} />;
 }
 
-createRoot(document.getElementById('root')).render(<App />);
+const path = location.pathname.replace(/\/$/, '') || '/';
+createRoot(document.getElementById('root')).render(path === '/' || path === '/contador' ? <Counter /> : <App />);

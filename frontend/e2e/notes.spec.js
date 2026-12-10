@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/notas');
   await page.getByLabel('Usuario', { exact: true }).fill('demo1');
   await page.getByLabel('Contraseña').fill('notas-demo-1');
   await page.getByRole('button', { name: 'Entrar' }).click();
