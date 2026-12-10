@@ -4,6 +4,8 @@ MVP de notas personales con carpetas y listas de tareas. Cada nota muestra cuán
 
 React + Vite para la web, FastAPI para la API y SQLite como base de datos. La aplicación guarda cinco tablas en un archivo dentro de un volumen Docker.
 
+La página principal muestra el contador React; la aplicación de notas está disponible en `/notas` y el contador también en `/contador`.
+
 | Tabla | Datos |
 | --- | --- |
 | `users` | Nombre de usuario y hash de contraseña. |
@@ -52,7 +54,7 @@ Abre la URL que muestra Vite, normalmente [http://localhost:5173](http://localho
 
 Desde `backend`, ejecuta `python -m pytest tests -v`. Hay **6 pruebas unitarias** de validación y progreso, y **6 de integración** con FastAPI y SQLite temporal.
 
-Con el stack Docker activo, ejecuta `npx playwright install chromium` y `npm run test:e2e` desde `frontend`. Las **6 E2E** cubren sesión, carpetas, creación, edición, tareas, filtro y borrado. Usa un entorno con datos de prueba. Si usas Vite en vez de Compose, configura `$env:BASE_URL = 'http://localhost:5173'` en la terminal de Playwright.
+Con el stack Docker activo, ejecuta `npx playwright install chromium` y `npm run test:e2e` desde `frontend`. Las **7 E2E** cubren el contador en la página principal, sesión, carpetas, creación, edición, tareas, filtro y borrado. Usa un entorno con datos de prueba. La prueba unitaria del contador se ejecuta en CI con `node --test frontend/src/counter.test.mjs`. Si usas Vite en vez de Compose, configura `$env:BASE_URL = 'http://localhost:5173'` en la terminal de Playwright.
 
 ## GitHub y despliegue
 
@@ -62,6 +64,6 @@ Con el stack Docker activo, ejecuta `npx playwright install chromium` y `npm run
 | Docker Hub | `TU_USUARIO/notas-en-accion-api` |
 | Docker Hub | `TU_USUARIO/notas-en-accion-web` |
 
-Cada push a `dev` ejecuta las 18 pruebas. Cada push a `main` vuelve a probar y, con las credenciales configuradas, publica las dos imágenes, aplica Terraform y actualiza la app con Ansible. El estado de Terraform y el volumen SQLite se dedican a este proyecto.
+Cada push a `dev` ejecuta las 20 pruebas. Cada push a `main` vuelve a probar y, con las credenciales configuradas, publica las dos imágenes, aplica Terraform y actualiza la app con Ansible. El estado de Terraform y el volumen SQLite se dedican a este proyecto.
 
 Consulta [los pasos para publicar y conectar OCI](docs/DESPLIEGUE.md).
